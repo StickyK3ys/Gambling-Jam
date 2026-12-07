@@ -13,4 +13,19 @@ public class Player : MonoBehaviour
     //public List<Skill> skills = new List<Skill>();
     public List<Skill> skills = new List<Skill> { new AttackSkill(), new AttackSkill() };
     public int HP;
+
+    public float[] dmg = { 1, 1, 1 };
+    public float[] dmgRes = { 1, 1, 1 };
+
+    public void takeDamage(int damage, int damageType)
+    {
+        if (damageType == 3) // true damage
+        {
+            HP -= (int)Math.Round((double)damage);
+        }
+        else
+        {
+            HP -= (int)Math.Round(damage * dmgRes[damageType]);
+        }
+    }
 }

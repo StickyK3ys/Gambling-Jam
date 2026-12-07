@@ -10,6 +10,7 @@ public class SelectableCard : MonoBehaviour
     public TMPro.TextMeshPro face;
     public BoxCollider2D collider;
     public EventManager eventManager;
+
     public int id;
 
     private bool canBePickedUp = false;
@@ -48,6 +49,7 @@ public class SelectableCard : MonoBehaviour
         }
     }
 
+    // generally used for handling if a card is not placed on a skill
     void OnMouseUp()
     {
         if (canBePickedUp && !collider.IsTouchingLayers(6)) // layer 6 is skills
@@ -58,15 +60,16 @@ public class SelectableCard : MonoBehaviour
         }
     }
 
+    // detects if the respective card is placed on a skill
     void OnTriggerStay2D(Collider2D collision)
     {
         GameObject targetCollision = collision.gameObject;
-        if (targetCollision.layer == 6 && !isHeld && !isMoving) 
+        if (targetCollision.layer == 6 && !isHeld && !isMoving && targetCollision.GetComponent<SelectableSkill>().skill.conditional()) 
         {
             if (targetCollision.GetComponent<SelectableSkill>() != null)
             {
                 targetCollision.GetComponent<SelectableSkill>().skill.inputCard = card;
-                targetCollision.GetComponent<SelectableSkill>().skill.onUse();
+                targetCollision.GetComponent<SelectableSkill>().skill.onUse(eventManager.enemy);
             }
             eventManager.deleteCard(id);
         }

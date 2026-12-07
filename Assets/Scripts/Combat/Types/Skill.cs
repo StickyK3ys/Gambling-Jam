@@ -10,17 +10,17 @@ public class Skill
     public Player player;
     public virtual string name => null;
 
-    public virtual void onUse() { }
+    public virtual void onUse(Enemy target) { }
     
     // used for special cards that might have special conds
-    public virtual void conditional() { }
+    public virtual bool conditional() { return true; }
 }
 
 public class AttackSkill : Skill
 {
     public override string name => "Attack";
-    public override void onUse()
+    public override void onUse(Enemy target)
     {
-        Debug.Log("used skill with card power of " + inputCard.uprightNumber);
+        target.takeDamage(inputCard.uprightNumber, 0);
     }
 }
