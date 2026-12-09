@@ -6,7 +6,7 @@ using UnityEditor.EditorTools;
 public class EnemyType
 {
     public virtual EnemyAttack[] enemyAttacks => null;
-    public virtual string name => null;
+    public virtual string enemyName => null;
     public virtual int maxHP => 0;
 
     // 3 damage types; Physical, Magical, Soul
@@ -33,7 +33,7 @@ public class EnemyType
 public class BasicEnemyType : EnemyType
 {
     public override EnemyAttack[] enemyAttacks => new EnemyAttack[]{ new BasicPhysEnemyAttack(this), new BasicMagEnemyAttack(this), new BasicSoulEnemyAttack(this) };
-    public override string name => "Basic";
+    public override string enemyName => "Basic";
     public override int maxHP => 16;
 
     // 3 damage types; Physical, Magical, Soul

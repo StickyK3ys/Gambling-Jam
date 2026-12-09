@@ -42,10 +42,10 @@ public class EventManager : MonoBehaviour
         // Instantiate Selectable Cards
         emptyCards = 0;
 
-        for (int i = 0; i < player.cardsToDraw; i++)
+        for (int i = 0; i < Player.cardsToDraw; i++)
         {
             SelectableCard tempClonedCard = Instantiate(clonableCard);
-            tempClonedCard.card = player.deck[rnd.Next(0, player.deck.Count)];
+            tempClonedCard.card = Player.deck[rnd.Next(0, Player.deck.Count)];
             tempClonedCard.transform.position = new Vector3(1 + (i * 2), -3, 0);
             tempClonedCard.id = i;
             tempClonedCard.initialize();
@@ -53,10 +53,10 @@ public class EventManager : MonoBehaviour
         }
 
         // Instantiate Skills
-        for (int i = 0; i < player.skills.Count; i++)
+        for (int i = 0; i < Player.skills.Count; i++)
         {
             SelectableSkill tempClonedSkill = Instantiate(clonableSkill);
-            tempClonedSkill.skill = player.skills[i];
+            tempClonedSkill.skill = Player.skills[i];
             tempClonedSkill.transform.position = new Vector3(-1.5f + (-2.75f * (float)Math.Floor(i / 2d)), -2 + (-2 * (i % 2)), 0);
             tempClonedSkill.skill.player = player;
             tempClonedSkill.initialize();
